@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RageRoom Pro - Catálogo de Sucatas</title>
+
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- QUEM FEZ: CARLOS EDUARDO -->
+
+<div class="container">
+    <!-- Lado Esquerdo -->
+    <div class="info-side">
+        <div class="logo-placeholder"><i class="fa-solid fa-skull"></i></div>
+        <h1 class="brand-title">BREAK ROOM</h1>
+        <div class="brand-subtitle">PRO</div>
+        <div class="slogan">DESTRUA <span>•</span> LIBERE <span>•</span> RENOVE</div>
+
+        <p class="description">
+            Catálogo completo de itens disponíveis. Controle de estoque e limite de peso garantidos.
+        </p>
+
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-weight-hanging"></i></div>
+            <div class="feature-text">
+                <h3>Limite de Peso</h3>
+                <p>Máximo 200kg por sessão de 30min.</p>
+            </div>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div class="feature-text">
+                <h3>Estoque Atualizado</h3>
+                <p>Itens somem automaticamente quando esgotam.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lado Direito -->
+    <div class="login-card" style="width:700px;max-width:90%">
+        <div class="card-header-icon"><i class="fa-solid fa-list-ul"></i></div>
+        <h2>CATÁLOGO DE SUCATAS</h2>
+        <div class="welcome-sub">Itens disponíveis para destruição</div>
+
+        <!-- Tabela -->
+        <table style="width:100%;border-collapse:collapse;margin-top:25px;font-family:Roboto">
+            <thead>
+                <tr style="background:#222">
+                    <th style="padding:12px;text-align:left;color:#fff">Item</th>
+                    <th style="padding:12px;text-align:center;color:#fff">Peso (kg)</th>
+                    <th style="padding:12px;text-align:center;color:#fff">Qtd</th>
+                    <th style="padding:12px;text-align:center;color:#fff">Preço (R$)</th>
+                    <th style="padding:12px;text-align:center;color:#fff">Categoria</th>
+                    <th style="padding:12px;text-align:center;color:#fff">Status</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaInventario"></tbody>
+        </table>
+
+        <!-- Botão Voltar -->
+        <a href="principal.html" class="btn-register" style="text-decoration:none;display:block;text-align:center;margin-top:30px">
+            <i class="fa-solid fa-arrow-left"></i> Voltar
+        </a>
+
+        <!-- Aviso Segurança -->
+        <div class="security-notice">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>Dados protegidos e atualizados conforme LGPD</div>
+        </div>
+    </div>
+</div>
+
+<!-- Rodapé -->
+<footer class="bottom-bar">
+    <div class="bottom-container">
+        <div class="bottom-item"><i class="fa-regular fa-circle-xmark"></i><span>Salas Seguras</span></div>
+        <div class="bottom-item"><i class="fa-solid fa-box-open"></i><span>Sucata Controlada</span></div>
+        <div class="bottom-item"><i class="fa-solid fa-scale-balanced"></i><span>Limite: <strong>30min / 200kg</strong></span></div>
+    </div>
+</footer>
+
+<script>
+const inventario = [
+    {nome:"Monitor Antigo", peso: 6.0, qtd:12, preço: 10.0, cat:"Eletrônicos", status:"Disponível"},
+    {nome:"Garrafa Vidro", peso: 0.6, qtd:45, preço: 3.0, cat:"Vidros", status:"Disponível"},
+    {nome:"Cadeira Madeira", peso:12.0, qtd:7, preço: 13.0,  cat:"Móveis", status:"Disponível"},
+    {nome:"TV Antiga", peso:22.5, qtd:3, preço: 18.0, cat: "Eletrônicos", status:"Últimas"},
+    {nome:"Lata Metal", peso:0.3, qtd:0, preço: 2.0, cat:"Metais", status:"Esgotado"},
+    {nome:"Geladeira Quebrada", peso: 30.0, qtd:10, preço: 150.0, cat:"Eletrônicos", status:"Disponível"},
+    {nome:"Micro-Ondas Antigo", peso: 13.0, qtd: 4, preço: 25.0, cat:"Eletrônicos", status:"Útimas"},
+    {nome:"notebook Quebrado", peso: 1.5, qtd: 11, preço: 20.0, cat:"Eletrônicos", status:"Disponível"},
+];
+
+function carregar() {
+    const tab = document.getElementById("tabelaInventario");
+    tab.innerHTML = "";
+    inventario.forEach(i => {
+        const cor = i.status === "Disponível" ? "#28a745" : i.status === "Esgotado" ? "#dc3545" : "#ffc107";
+        tab.innerHTML += `
+        <tr style="border-bottom:1px solid #444">
+            <td style="padding:12px;color:#eee">${i.nome}</td>
+            <td style="padding:12px;text-align:center;color:#eee">${i.peso}</td>
+            <td style="padding:12px;text-align:center;color:#eee">${i.qtd}</td>
+            <td style="padding:12px;text-align:center;color:#eee">R$${i.preço}</td>
+            <td style="padding:12px;text-align:center;color:#eee">${i.cat}</td>
+            <td style="padding:12px;text-align:center;color:${cor};font-weight:bold">${i.status}</td>
+        </tr>`;
+    });
+}
+window.onload = carregar;
+</script>
+
+</body>
+</html>

@@ -406,7 +406,7 @@
             gap: 10px;
             color: var(--text-gray);
         }
-
+        
         /* COLORE OS ÍCONES DO RODAPÉ DE LARANJA */
         .bottom-item i {
             color: var(--orange-main);
@@ -417,3 +417,8 @@
         .bottom-item span strong {
             color: #ffffff;
         }
+      
+
+        
+
+    
